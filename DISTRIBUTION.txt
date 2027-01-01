@@ -18,6 +18,8 @@ benchmarks/README.md
 benchmarks/alignment.json
 benchmarks/comparison.csv
 benchmarks/device.json
+benchmarks/formats.json
+benchmarks/formats.rs
 benchmarks/public.json
 benchmarks/run.py
 benchmarks/scale.json
@@ -32,6 +34,9 @@ samples/SHA256SUMS
 samples/campus-surface.json
 samples/rtc360-campus.json
 samples/rtc360-campus.opt
+samples/sculpture-base.png
+samples/sculpture-front.png
+samples/sculpture-side.png
 src/api.rs
 src/bootstrap.rs
 src/column.rs

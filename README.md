@@ -47,6 +47,23 @@ The Rust examples need an empty destination or unused names. They check both reg
 
 ## Measurements
 
+### Public sample file sizes
+
+For the sculpture, OPT 1.2 used **22.5%** less space than binary PLY for identical XYZ and RGB. OPT 1.3 uses scanner ranges and angular models, so its size depends on having those measurements.
+
+| Format | Payload | Sculpture · 104,122,964 pts · MB | Patch · 116,173 pts · MB |
+|---|---|---:|---:|
+| PLY · binary | XYZ + RGB | 2,811.32 | 3.137 |
+| E57 | XYZ + RGB | 2,823.17 | 3.153 |
+| OPT 1.2 | XYZ + RGB | 2,177.93 | 3.093 |
+| PLY · binary | All PLY fields | 4,060.80 | 4.531 |
+| OPT 1.2 | All PLY fields | 2,094.57 | 3.019 |
+| OPT 1.3 | All fields + range and angular model | 288.78 | 0.141 |
+
+Decimal MB. Both samples passed full E57 readback with bit-identical XYZ and RGB. Survey fields include intensity, station, row, column and flags. [Exact bytes, E57 settings and reproduction](benchmarks/README.md#public-file-sizes)
+
+### Separate Galaxy Tab S7 trials
+
 | Test | OPT 1.2 | OPT 1.3 |
 |---|---:|---:|
 | Storage · Galaxy Tab S7 | 2,318.16 MB | 288.40 MB |

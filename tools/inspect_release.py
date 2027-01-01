@@ -15,7 +15,17 @@ def check(condition, message):
         raise ValueError(message)
 
 
+snapshots = {
+    "samples/sculpture-base.png": "3987ca8b39ee467bbf4beb988ddc537b7c45fffec198c788ae0306559d5693c1",
+    "samples/sculpture-front.png": "7e0b58db4e487f876571b6e5c5f4769bb6929716bb27df0db814bb4b3b7da348",
+    "samples/sculpture-side.png": "30ff40843a961df68a73b11a5db137a4ff879f5fb4f046e9a4cde47a3bc0445f",
+}
+
+
 def review(path, b):
+    if path in snapshots:
+        check(hashlib.sha256(b).hexdigest() == snapshots[path], path)
+        return
     if path == 'samples/rtc360-campus.opt':
         check(hashlib.sha256(b).hexdigest() == compact['fileSha256'], "campus vector changed")
         return

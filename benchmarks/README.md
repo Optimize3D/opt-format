@@ -2,6 +2,49 @@
 
 [Download](https://github.com/Optimize3D/opt-format/releases/tag/v1.3.0)
 
+## Public file sizes
+
+[Campus sculpture](../samples/README.md) and [small patch](../samples/rtc360-campus.opt), in acquisition order. Sizes include headers, directories and padding. [Exact byte counts](formats.json).
+
+| Format | Payload | Sculpture · 104,122,964 pts · MB | Patch · 116,173 pts · MB |
+|---|---|---:|---:|
+| PLY · binary | XYZ + RGB | 2,811.32 | 3.137 |
+| E57 | XYZ + RGB | 2,823.17 | 3.153 |
+| OPT 1.2 | XYZ + RGB | 2,177.93 | 3.093 |
+| PLY · binary | All PLY fields | 4,060.80 | 4.531 |
+| OPT 1.2 | All PLY fields | 2,094.57 | 3.019 |
+| OPT 1.3 | All fields + range and angular model | 288.78 | 0.141 |
+
+MB = 1,000,000 bytes. Compare the first three rows directly. The last three preserve extra survey fields.
+
+- **XYZ + RGB** uses three binary64 coordinates and three 8-bit colours. Binary little-endian PLY uses 27 bytes per row. E57 uses one unstructured Cartesian scan, double precision and unsigned 8-bit channels with the Rust e57 0.11.15 writer. No coordinate quantization. Scaled integers, different colour depths or scan structures can change the result.
+- **All PLY fields** adds intensity, station ID, row, column and flags (39 bytes per point). OPT 1.2 encodes each PLY independently. The smaller field set produced a larger OPT 1.2 archive here. Field selection changes the encoded layout.
+- **OPT 1.3** is the downloaded registered file. It restores the 39-byte rows and also retains scanner measurements. It cannot be regenerated from XYZ and RGB alone.
+- **Verification** covered all records in both samples. E57 passed page CRC checks and readback in the same library. Every XYZ bit and RGB byte matched in order. OPT verification checked the SHA-256 of the corresponding PLY. These are storage results. The Galaxy Tab timings below come from another recording.
+
+### Reproduce file sizes
+
+Run from the root with the v1.3.0 CLI as `opt` on PATH and a stable Rust toolchain. The [standalone helper](formats.rs) expects only the two published little-endian layouts. Check the OPT digest against [SHA256SUMS](../samples/SHA256SUMS) first. Use a fresh output directory with 16 GB available for the larger case. Repeat with `src=samples/rtc360-campus.opt` and a new output directory for the patch.
+
+```sh
+src=RTC360-campus-surface.opt
+work=$(mktemp -d)
+cargo new --bin --edition 2021 --vcs none "$work/formats"
+cp benchmarks/formats.rs "$work/formats/src/main.rs"
+cargo add --manifest-path "$work/formats/Cargo.toml" e57@=0.11.15
+cargo build --release --manifest-path "$work/formats/Cargo.toml"
+helper="$work/formats/target/release/formats"
+opt verify "$src"
+opt decode "$src" "$work/all.ply"
+"$helper" "$work/all.ply" "$work/rgb.ply"
+"$helper" "$work/all.ply" "$work/rgb.e57"
+opt encode "$work/all.ply" "$work/all.opt"
+opt encode "$work/rgb.ply" "$work/rgb.opt"
+opt verify "$work/all.opt"
+opt verify "$work/rgb.opt"
+wc -c "$src" "$work"/*.ply "$work"/*.e57 "$work"/*.opt
+```
+
 ## A. Public campus patch · reproducible
 
 116,173 39-byte rows. 6 alternating runs per format. Darwin arm64, release CLI. Median wall times include process startup. The OS cache was left enabled. Both decoded PLY files matched the reference SHA-256 for every run.

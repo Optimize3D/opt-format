@@ -1,0 +1,219 @@
+{
+  "points": 104122964,
+  "device": "SM-T870 Android 13, Adreno 650",
+  "display": [
+    1846,
+    1324
+  ],
+  "preview": 98307,
+  "still": 4000000,
+  "moving": 444445,
+  "steps": 120,
+  "zoom": [
+    8.151882,
+    32.60752
+  ],
+  "orbitRad": 1,
+  "versions": {
+    "1.2": {
+      "save": [
+        {
+          "byteLength": 2318161388,
+          "wallMs": 42601.431,
+          "workers": 5,
+          "peakKiB": 351552,
+          "encodeSeconds": 30.954325405,
+          "checkSeconds": 11.629297913
+        },
+        {
+          "byteLength": 2318161388,
+          "wallMs": 43776.824,
+          "workers": 5,
+          "peakKiB": 348452,
+          "encodeSeconds": 32.347648998,
+          "checkSeconds": 11.364732495
+        },
+        {
+          "byteLength": 2318161388,
+          "wallMs": 45909.911,
+          "workers": 5,
+          "peakKiB": 331364,
+          "encodeSeconds": 34.503345247,
+          "checkSeconds": 11.309210569
+        }
+      ],
+      "view": [
+        {
+          "firstMs": 289.4372,
+          "peakMiB": 462.4062,
+          "first4MMs": 1812.6806,
+          "pinchFirstMotionMs": 42.0554,
+          "pinchFps": 56.9875,
+          "pinchLoadedMs": 641.4537,
+          "pinchP95Ms": 20.3661,
+          "pinchFrames": 58,
+          "orbitFirstMotionMs": 50.4067,
+          "orbitFps": 58.4534,
+          "orbitLoadedMs": 316.9229,
+          "orbitP95Ms": 17.1831,
+          "orbitFrames": 57
+        },
+        {
+          "firstMs": 258.2967,
+          "peakMiB": 462.4102,
+          "first4MMs": 1816.6708,
+          "pinchFirstMotionMs": 41.9548,
+          "pinchFps": 56.9953,
+          "pinchLoadedMs": 624.4766,
+          "pinchP95Ms": 19.8625,
+          "pinchFrames": 58,
+          "orbitFirstMotionMs": 50.5696,
+          "orbitFps": 58.4825,
+          "orbitLoadedMs": 317.8672,
+          "orbitP95Ms": 17.2218,
+          "orbitFrames": 57
+        },
+        {
+          "firstMs": 156.0007,
+          "peakMiB": 463.2188,
+          "first4MMs": 1316.5195,
+          "pinchFirstMotionMs": 41.932,
+          "pinchFps": 56.4805,
+          "pinchLoadedMs": 449.7947,
+          "pinchP95Ms": 17.3813,
+          "pinchFrames": 57,
+          "orbitFirstMotionMs": 49.5657,
+          "orbitFps": 58.4479,
+          "orbitLoadedMs": 275.1351,
+          "orbitP95Ms": 17.0853,
+          "orbitFrames": 57
+        },
+        {
+          "firstMs": 304.8571,
+          "peakMiB": 463.8711,
+          "first4MMs": 1684.0222,
+          "pinchFirstMotionMs": 41.8032,
+          "pinchFps": 56.9814,
+          "pinchLoadedMs": 458.0061,
+          "pinchP95Ms": 19.9342,
+          "pinchFrames": 58,
+          "orbitFirstMotionMs": 50.2235,
+          "orbitFps": 58.4247,
+          "orbitLoadedMs": 299.2908,
+          "orbitP95Ms": 16.9883,
+          "orbitFrames": 57
+        }
+      ]
+    },
+    "1.3": {
+      "save": [
+        {
+          "byteLength": 288396956,
+          "wallMs": 31399.792,
+          "workers": 5,
+          "peakKiB": 316036,
+          "encodeSeconds": 23.78800473,
+          "checkSeconds": 7.587737966
+        },
+        {
+          "byteLength": 288396956,
+          "wallMs": 32920.695,
+          "workers": 5,
+          "peakKiB": 335108,
+          "encodeSeconds": 24.251877074,
+          "checkSeconds": 8.650862809
+        },
+        {
+          "byteLength": 288396956,
+          "wallMs": 37147.059,
+          "workers": 5,
+          "peakKiB": 312084,
+          "encodeSeconds": 27.883362281,
+          "checkSeconds": 9.250936767
+        }
+      ],
+      "view": [
+        {
+          "firstMs": 174.4731,
+          "peakMiB": 492.7734,
+          "first4MMs": 930.286,
+          "pinchFirstMotionMs": 41.8713,
+          "pinchFps": 57.4345,
+          "pinchLoadedMs": 249.767,
+          "pinchP95Ms": 16.9104,
+          "pinchFrames": 57,
+          "orbitFirstMotionMs": 50.3359,
+          "orbitFps": 58.9821,
+          "orbitLoadedMs": 141.8353,
+          "orbitP95Ms": 17.172,
+          "orbitFrames": 57
+        },
+        {
+          "firstMs": 103.1441,
+          "peakMiB": 485.9844,
+          "first4MMs": 820.8081,
+          "pinchFirstMotionMs": 41.5486,
+          "pinchFps": 58.9548,
+          "pinchLoadedMs": 258.0868,
+          "pinchP95Ms": 17.2539,
+          "pinchFrames": 57,
+          "orbitFirstMotionMs": 50.3559,
+          "orbitFps": 60.0162,
+          "orbitLoadedMs": 142.1447,
+          "orbitP95Ms": 17.2678,
+          "orbitFrames": 57
+        },
+        {
+          "firstMs": 169.0609,
+          "peakMiB": 493.7695,
+          "first4MMs": 928.556,
+          "pinchFirstMotionMs": 42.1103,
+          "pinchFps": 58.4272,
+          "pinchLoadedMs": 249.8341,
+          "pinchP95Ms": 17.8538,
+          "pinchFrames": 57,
+          "orbitFirstMotionMs": 50.956,
+          "orbitFps": 58.9886,
+          "orbitLoadedMs": 141.9345,
+          "orbitP95Ms": 18.2549,
+          "orbitFrames": 57
+        },
+        {
+          "firstMs": 103.5683,
+          "peakMiB": 490.2188,
+          "first4MMs": 824.2301,
+          "pinchFirstMotionMs": 41.1713,
+          "pinchFps": 58.9667,
+          "pinchLoadedMs": 233.0598,
+          "pinchP95Ms": 17.6214,
+          "pinchFrames": 57,
+          "orbitFirstMotionMs": 50.2659,
+          "orbitFps": 60.0043,
+          "orbitLoadedMs": 133.5373,
+          "orbitP95Ms": 17.0467,
+          "orbitFrames": 57
+        }
+      ]
+    }
+  },
+  "filePicker": {
+    "OPT 1.3": {
+      "byteLength": 288396956,
+      "buildMs": 29018,
+      "copyMs": 479,
+      "totalMs": 29497
+    },
+    "OPT 1.2": {
+      "byteLength": 2094563035,
+      "buildMs": 40822,
+      "copyMs": 5320,
+      "totalMs": 46142
+    },
+    "LAZ": {
+      "byteLength": 473991663,
+      "buildMs": 42970,
+      "copyMs": 785,
+      "totalMs": 43755
+    }
+  }
+}

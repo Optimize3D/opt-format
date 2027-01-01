@@ -1,0 +1,24 @@
+{
+  "scope": "Six RTC360 stations. One final solution. Surface profile.",
+  "pairCount": 15,
+  "stations": 6,
+  "solverRows": 104030052,
+  "transformComponents": 96,
+  "transformMismatches": 0,
+  "jointPlaneMeanMm": 0.42340092554210057,
+  "internalRmsMm": 0.6838007961390963,
+  "explanation": "Overlap consistency. This test has no independent survey control points.",
+  "archives": {
+    "surface": {
+      "points": 104122964,
+      "xyzChanged": 0,
+      "coordinateBitMismatches": 0,
+      "addressMismatches": 0,
+      "distanceBitMismatches": 0,
+      "colorIntensityMismatches": 0,
+      "flagMismatches": 0,
+      "pointPayloadIdentical": true
+    }
+  },
+  "audit": "All retained returns compared with the registered reference. The sample includes every surface return from each of the six stations."
+}

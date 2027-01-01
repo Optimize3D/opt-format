@@ -1,0 +1,56 @@
+name: OPT interoperability
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  reference:
+    permissions:
+      contents: ${{ startsWith(github.ref, 'refs/tags/v') && 'write' || 'read' }}
+    name: CLI and vectors / ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, macos-15, windows-2022]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          persist-credentials: false
+      - name: Compiler and paths
+        shell: bash
+        run: |
+          rustup update stable --no-self-update
+          rustup default stable
+          rustc --version
+          python - <<'PY'
+          import os, pathlib
+          dirs = [pathlib.Path.cwd(),pathlib.Path.home()]
+          mappings = ['--remap-path-prefix='+str(d)+'='+v for d,v in zip(dirs,['/opt-codec','/build'])]
+          with open(os.environ['GITHUB_ENV'], 'a', encoding='utf-8') as env:
+              print("CARGO_ENCODED_RUSTFLAGS="+chr(31).join(mappings), file=env)
+          PY
+      - run: cargo test --release --locked
+      - run: cargo build --release --locked --bin opt
+      - run: cargo run --locked --release --example repack -- target/new.opt
+      - run: cargo run --locked --release --example registered -- target
+      - run: python examples/read.py target/release/opt
+      - run: python tools/package.py
+      - run: git diff --exit-code
+      - name: Attach the checked CLI to a versioned release
+        if: startsWith(github.ref, 'refs/tags/v') || (github.event_name == 'workflow_dispatch' && github.ref_type == 'tag')
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version=$(python -c 'import tomllib; print(tomllib.load(open("Cargo.toml","rb"))["package"]["version"])')
+          test "$GITHUB_REF_NAME" = "v$version"
+          gh release upload "$GITHUB_REF_NAME" dist/*.zip

@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "Cite the release you used. Credit the campus measurements separately."
+title: "OPT: an indexed point cloud format and reference codec"
+type: software
+authors:
+  - name: "OPTLab, Mokpo National Maritime University"
+version: 1.3.0
+license: Apache-2.0
+repository-code: "https://github.com/Optimize3D/opt-format"
+keywords:
+  - point clouds
+  - spatial indexing
+  - lossless compression
+  - terrestrial laser scanning

@@ -1,16 +1,27 @@
-# RTC360 · 대한민국, 국립목포해양대학교 캠퍼스
+# 국립목포해양대 캠퍼스 조형물
 
 **Mokpo National Maritime University campus, Republic of Korea**
 Leica RTC360 · six registered stations · metres · OPT 1.3 mode 8
 
 | Sample | Returns | Size (bytes) | Coverage |
 |---|---:|---:|---|
-| [Campus plaza · surface](https://github.com/Optimize3D/opt-format/releases/download/v1.3.0/RTC360-campus-surface.opt) | 104,122,964 | 288,777,881 | All six registered stations. Plaza, sculpture, posts and rails. |
+| [국립목포해양대 캠퍼스 조형물](https://github.com/Optimize3D/opt-format/releases/download/v1.3.0/RTC360-campus-surface.opt) | 104,122,964 | 288,777,881 | All six registered stations. Plaza, sculpture, posts and rails. |
 | [Quick vector](rtc360-campus.opt) | 116,173 | [Manifest](rtc360-campus.json) | Small region from one station in the same registered frame. Greyscale RGB from intensity. |
+
+## RGB snapshots
+
+| Front | Side |
+|---|---|
+| ![Front](sculpture-front.png) | ![Side](sculpture-side.png) |
+
+[기둥과 받침대 확대 / Base detail](sculpture-base.png)
+
+RGB from the released OPT file, nearest point per pixel. The views use a 3.6 m horizontal radius around the sculpture. The blue-grey background marks empty pixels. No colour correction, interpolation or denoising was applied.
+
 
 For the campus view download **RTC360-campus-surface.opt**. The display condition is the survey's surface flag (mask 4). Every retained row is at full precision. RGB, intensity, flags, original scan grid addresses, valid ordinals, sweep and measured range are preserved. The coordinate system is local. Station number and return addresses follow acquisition order. Source aliases and keys identify the public edition. File paths and recording UIDs are excluded from the release. The scanner grid dimensions describe the source sensor, including addresses outside the selected points.
 
-**캠퍼스 표면본**은 대한민국 국립목포해양대학교에서 계측한 RTC360 여섯 측점의 정합 결과입니다. 표면 보존 플래그를 적용했고 선택된 영역의 모든 표면점을 원본 해상도로 담았습니다. 높이·바닥·천장 자르기와 RGB 밝기 임계값을 적용하지 않았습니다. 실측점 번호와 유효점 순번은 필터 전 기준입니다. 소형 예제는 주소 조회와 형식 구현 검사용입니다.
+**국립목포해양대 캠퍼스 조형물**은 대한민국 국립목포해양대학교에서 계측한 RTC360 여섯 측점의 정합 결과입니다. 표면 보존 플래그를 적용했고 선택된 영역의 모든 표면점을 원본 해상도로 담았습니다. 높이·바닥·천장 자르기와 RGB 밝기 임계값을 적용하지 않았습니다. 실측점 번호와 유효점 순번은 필터 전 기준입니다. 소형 예제는 주소 조회와 형식 구현 검사용입니다.
 
 ## Registration checks
 

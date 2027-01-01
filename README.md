@@ -4,7 +4,7 @@
 
 OPT stores point clouds as independently compressed spatial blocks. Its index lets a reader skip blocks outside a view, start with a coarse representation of large clouds and fetch the remaining observations as needed. An application can recover the original point order, attributes and coordinate bits.
 
-The scalar profile accepts generic point clouds from terrestrial or airborne lidar, mobile mapping and photogrammetry. Registered profiles also preserve the original measurement address and distance when provided. The [campus example](samples/README.md) uses a Leica RTC360.
+The scalar profile accepts generic point clouds from terrestrial or airborne lidar, mobile mapping and photogrammetry. Registered profiles also preserve the original measurement address and distance when provided. The [국립목포해양대 캠퍼스 조형물](samples/README.md) uses a Leica RTC360.
 
 ## Quick start
 
@@ -59,7 +59,7 @@ Matched device trials used 104,122,964 rows. See [method and runs](benchmarks/RE
 
 ### Indexing views with more than 15 billion addresses
 
-The [campus surface](samples/README.md) has 104,122,964 points and 3,179 leaves. The [scale experiment](examples/scale.rs) repeats this directory at 150 positions. Over 120 views, selecting candidate blocks for 15,618,444,600 logical addresses took a median of 0.447 ms. Decoding 989,514 actual points in the last view took 80.72 ms. These are CPU measurements using one shared physical archive. See [limitations](benchmarks/README.md) before quoting these results.
+The [국립목포해양대 캠퍼스 조형물](samples/README.md) has 104,122,964 points and 3,179 leaves. The [scale experiment](examples/scale.rs) repeats this directory at 150 positions. Over 120 views, selecting candidate blocks for 15,618,444,600 logical addresses took a median of 0.447 ms. Decoding 989,514 actual points in the last view took 80.72 ms. These are CPU measurements using one shared physical archive. See [limitations](benchmarks/README.md) before quoting these results.
 
 ## Laboratory
 

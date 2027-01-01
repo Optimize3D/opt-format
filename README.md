@@ -47,20 +47,19 @@ The Rust examples need an empty destination or unused names. They check both reg
 
 ## Measurements
 
-### Public sample file sizes
+### How much space does OPT 1.3 save?
 
-For the sculpture, OPT 1.2 used **22.5%** less space than binary PLY for identical XYZ and RGB. OPT 1.3 uses scanner ranges and angular models, so its size depends on having those measurements.
+The comparison uses **104,122,964 points** from the [campus sculpture](samples/README.md) scanned with a Leica RTC360.
 
-| Format | Payload | Sculpture · 104,122,964 pts · MB | Patch · 116,173 pts · MB |
-|---|---|---:|---:|
-| PLY · binary | XYZ + RGB | 2,811.32 | 3.137 |
-| E57 | XYZ + RGB | 2,823.17 | 3.153 |
-| OPT 1.2 | XYZ + RGB | 2,177.93 | 3.093 |
-| PLY · binary | All PLY fields | 4,060.80 | 4.531 |
-| OPT 1.2 | All PLY fields | 2,094.57 | 3.019 |
-| OPT 1.3 | All fields + range and angular model | 288.78 | 0.141 |
+| Format | File size | Saved with OPT 1.3 |
+|---|---:|---:|
+| Binary PLY | 4.06 GB | 92.9% |
+| E57 | 3.42 GB | 91.6% |
+| OPT 1.3 | 288.78 MB | — |
 
-Decimal MB. Both samples passed full E57 readback with bit-identical XYZ and RGB. Survey fields include intensity, station, row, column and flags. [Exact bytes, E57 settings and reproduction](benchmarks/README.md#public-file-sizes)
+All three files restored the same binary64 XYZ coordinates, RGB, intensity, station ID, row and column indices and flags for every point in order. E57 used extension fields for station ID and flags.
+
+Savings depend on this dataset and encoding settings. OPT 1.3 used scanner ranges and an angular model unavailable from ordinary XYZ alone. [Settings and reproduction](benchmarks/README.md#public-file-sizes)
 
 ### Separate Galaxy Tab S7 trials
 

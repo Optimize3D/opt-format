@@ -12,8 +12,6 @@ permissions:
 
 jobs:
   reference:
-    permissions:
-      contents: ${{ startsWith(github.ref, 'refs/tags/v') && 'write' || 'read' }}
     name: CLI and vectors / ${{ matrix.os }}
     strategy:
       fail-fast: false
@@ -25,10 +23,11 @@ jobs:
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
         with:
           persist-credentials: false
+          show-progress: false
       - name: Compiler and paths
         shell: bash
         run: |
-          rustup update stable --no-self-update
+          rustup toolchain install stable --profile minimal --no-self-update
           rustup default stable
           rustc --version
           python - <<'PY'
@@ -38,6 +37,7 @@ jobs:
           with open(os.environ['GITHUB_ENV'], 'a', encoding='utf-8') as env:
               print("CARGO_ENCODED_RUSTFLAGS="+chr(31).join(mappings), file=env)
           PY
+      - run: python tools/inspect_release.py
       - run: cargo test --release --locked
       - run: cargo build --release --locked --bin opt
       - run: cargo run --locked --release --example repack -- target/new.opt
@@ -45,12 +45,10 @@ jobs:
       - run: python examples/read.py target/release/opt
       - run: python tools/package.py
       - run: git diff --exit-code
-      - name: Attach the checked CLI to a versioned release
-        if: startsWith(github.ref, 'refs/tags/v') || (github.event_name == 'workflow_dispatch' && github.ref_type == 'tag')
-        shell: bash
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          version=$(python -c 'import tomllib; print(tomllib.load(open("Cargo.toml","rb"))["package"]["version"])')
-          test "$GITHUB_REF_NAME" = "v$version"
-          gh release upload "$GITHUB_REF_NAME" dist/*.zip
+      - name: Archive the verified CLI
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: opt-${{ matrix.os }}
+          path: dist/*.zip
+          if-no-files-found: error
+          retention-days: 7

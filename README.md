@@ -8,7 +8,7 @@ The scalar profile accepts generic point clouds from terrestrial or airborne lid
 
 ## Quick start
 
-Download the [CLI for your platform](https://github.com/Optimize3D/opt-format/releases/tag/v1.3.0) and [campus sample](https://github.com/Optimize3D/opt-format/releases/download/v1.3.0/rtc360-campus.opt). From their directory, run the following. Use `./opt` on macOS and Linux or `.\\opt.exe` in PowerShell.
+Download the [CLI for your platform](https://github.com/Optimize3D/opt-format/releases/latest) and [campus sample](https://github.com/Optimize3D/opt-format/releases/download/v1.3.0/rtc360-campus.opt). From their directory, run the following. Use `./opt` on macOS and Linux or `.\\opt.exe` in PowerShell.
 
 ```sh
 ./opt --version
@@ -45,9 +45,9 @@ python3 benchmarks/run.py target/release/opt
 
 The Rust examples need an empty destination or unused names. They check both registered profiles, header, row bytes and return tags. Synthetic records are created locally. Use [the C header](include/opt.h) with the cdylib or the [Rust library](src/lib.rs) with a path dependency. For large files use a 64-bit process and stream blocks. Restrict resources and use a sandbox for untrusted data.
 
-### Spatial and range-source SDK (1.3.1 source)
+### Spatial and range-source SDK (1.3.1)
 
-The source version 1.3.1 fixes scalar leaf access when Morton order differs from acquisition order. It does not change wire profiles 1.0–1.3 or the immutable v1.3.0 downloads. Build this checkout to use the new APIs.
+Release 1.3.1 fixes scalar leaf access when Morton order differs from acquisition order. It does not change wire profiles 1.0–1.3 or the immutable v1.3.0 downloads. Download the updated CLI or build this checkout to use the new Rust APIs.
 
 Use `SpatialIndex::leaves()` for bounds and point counts, `points()` for positions and output rows, or `registered_points()` for exact retained scanner addresses, native ranges, local and registered coordinates, RGBI and flags. Resolve each returned station ID against `stations()`; an output row is not a persistent scanner identifier.
 

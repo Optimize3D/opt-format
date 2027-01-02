@@ -16,12 +16,12 @@ A version tag identifies an immutable **software release**. The five bytes `OPTC
 - Use immutable tags, matching release notes and versioned samples. Keep the current overview and the tagged documentation. A stable point identity combines a dataset revision, station identity and address.
 - Keep the set of points fixed when testing a new writer. Confirm point counts, full coordinate bits, point fields and measured ranges independently. A different registration or export mask produces a different stream.
 
-### v1.3.1 (source)
+### v1.3.1
 
 - Fix non-monotonic scalar leaf row maps; validate range and uniqueness without changing the stored order or point bits.
 - Expose exact registered leaf observations and station directory; retain the existing XYZ-only API.
 - Add immutable byte-range source and complete logical verification APIs. Network transport and cache/version policy remain application responsibilities.
-- No changes to wire profiles, prior samples or v1.3.0 release artifacts. The binary release must be built and published separately.
+- No changes to wire profiles, prior samples or v1.3.0 release artifacts. The [v1.3.1 binary release](https://github.com/Optimize3D/opt-format/releases/tag/v1.3.1) provides verified Windows x64, Linux x64 and macOS arm64 CLI archives and checksums.
 
 ### v1.3.0
 

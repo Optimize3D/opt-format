@@ -14,7 +14,7 @@
 
 ## 예제 열기
 
-[릴리스](https://github.com/Optimize3D/opt-format/releases/tag/v1.3.0)에서 운영체제에 맞는 CLI와 `rtc360-campus.opt`를 같은 폴더에 둡니다. Windows PowerShell은 아래 명령의 `./opt`를 `.\\opt.exe`로 바꾸세요.
+[최신 릴리스](https://github.com/Optimize3D/opt-format/releases/latest)에서 운영체제에 맞는 CLI를 받고, [기존 공개 샘플](https://github.com/Optimize3D/opt-format/releases/download/v1.3.0/rtc360-campus.opt)과 같은 폴더에 둡니다. Windows PowerShell은 아래 명령의 `./opt`를 `.\\opt.exe`로 바꾸세요.
 
 ```sh
 ./opt info rtc360-campus.opt
@@ -25,7 +25,7 @@
 
 전수 검사 결과는 116,173점, 영역 안은 42점입니다. 조회 결과에서 측점 번호·격자 행과 열·필터 전 유효 순번과 거리 비트를 확인하세요. 정합 좌표는 PLY의 XYZ로 복원됩니다. 원래의 거리와 각도 모델을 다시 사용하려면 OPT를 보관하세요.
 
-## 공간 블록 및 범위 읽기 SDK (1.3.1 소스)
+## 공간 블록 및 범위 읽기 SDK (1.3.1)
 
 - 일반 OPT 1.2의 Morton 정렬 순서가 원래 행 순서와 다른 경우에도 블록 읽기를 지원합니다. 파일 규격 1.0–1.3과 기존 v1.3.0 배포 파일은 변경하지 않습니다.
 - Rust의 `SpatialIndex::registered_points()`는 선택 블록의 원래 측정 주소, 거리, 국부·정합 좌표, RGBI와 플래그를 반환합니다. `stations()`의 측점 UID·Job·소스 키와 조합해야 원본 측정점을 식별할 수 있습니다.

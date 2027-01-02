@@ -88,7 +88,7 @@ impl Reader {
         let scale = schema.xyz.scale.unwrap();
         for b in &s.blocks {
             packed.resize(b.columns.iter().map(|c| c.bytes as usize).sum(), 0);
-            read_at(&self.file, b.offset, &mut packed)?;
+            self.source.read_exact_at(b.offset, &mut packed)?;
             let mut start = 0;
             let bytes: [&[u8]; 28] = std::array::from_fn(|i| {
                 let end = start + b.columns[i].bytes as usize;
@@ -127,7 +127,7 @@ impl Reader {
             };
             let patch = if let Some(p) = &b.patch {
                 let mut data = vec![0; p.column.bytes as usize];
-                read_at(&self.file, p.offset, &mut data)?;
+                self.source.read_exact_at(p.offset, &mut data)?;
                 Some(p.column.unpack(&data, b.n, 4, &mut dec)?)
             } else {
                 None

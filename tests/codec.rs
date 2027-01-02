@@ -366,3 +366,37 @@ fn locked_destination_is_never_overwritten() {
     drop(handle);
     assert_eq!(fs::read(&out).unwrap(), b"untouched");
 }
+
+#[test]
+fn generic_spatial_permutation_preserves_original_rows() {
+    let temp = Tmp::new();
+    let [src, archive, restored] = temp.paths();
+    let mut data = b"ply\nformat binary_little_endian 1.0\nelement vertex 3\nproperty double x\nproperty double y\nproperty double z\nend_header\n".to_vec();
+    for x in [3.0f64, 1.0, 2.0] {
+        for v in [x, 0.0, 0.0] {
+            data.extend(v.to_le_bytes());
+        }
+    }
+    let generic = src.with_file_name("shuffled.ply");
+    let packed = archive.with_file_name("shuffled.opt");
+    fs::write(&generic, &data).unwrap();
+    encode(&generic, &packed).unwrap();
+    let idx = opt_codec::SpatialIndex::open(&packed).unwrap();
+    let b = idx.leaves().next().unwrap();
+    let points = idx.points(b.stripe, b.block).unwrap();
+    assert_eq!(
+        points.iter().map(|p| p.output_row).collect::<Vec<_>>(),
+        [1, 2, 0]
+    );
+    for point in points {
+        assert_eq!(point.xyz[0], [3., 1., 2.][point.output_row as usize]);
+    }
+    assert!(idx.registered_points(b.stripe, b.block).is_err());
+    assert!(idx.stations().is_empty());
+    assert_eq!(
+        idx.verify().unwrap(),
+        verify(&packed).unwrap()["logicalSha256"].as_str().unwrap()
+    );
+    decode(&packed, &restored).unwrap();
+    assert_eq!(fs::read(restored).unwrap(), data);
+}

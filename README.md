@@ -45,6 +45,16 @@ python3 benchmarks/run.py target/release/opt
 
 The Rust examples need an empty destination or unused names. They check both registered profiles, header, row bytes and return tags. Synthetic records are created locally. Use [the C header](include/opt.h) with the cdylib or the [Rust library](src/lib.rs) with a path dependency. For large files use a 64-bit process and stream blocks. Restrict resources and use a sandbox for untrusted data.
 
+### Spatial and range-source SDK (1.3.1 source)
+
+The source version 1.3.1 fixes scalar leaf access when Morton order differs from acquisition order. It does not change wire profiles 1.0–1.3 or the immutable v1.3.0 downloads. Build this checkout to use the new APIs.
+
+Use `SpatialIndex::leaves()` for bounds and point counts, `points()` for positions and output rows, or `registered_points()` for exact retained scanner addresses, native ranges, local and registered coordinates, RGBI and flags. Resolve each returned station ID against `stations()`; an output row is not a persistent scanner identifier.
+
+`SpatialIndex::open_source()` accepts a thread-safe, immutable [RangeSource](src/spatial.rs) implementation. Opening reads the signature, footer and full JSON index. Leaf access then reads the selected payload only. For HTTP, the application must pin an immutable version or strong ETag, require exact 206 Content-Range responses and reject short or changed objects. The codec ships a source interface, not an HTTP client, browser viewer or multilevel LOD scheduler. `SpatialIndex::verify()` reads the complete logical stream. Partial reads are not whole-file authenticity checks.
+
+See the [registered vector tests](tests/campus.rs) for a byte-range adapter and exact attribute comparison. The C API currently exposes basic file operations; the new range and observation interfaces are Rust APIs.
+
 ## Measurements
 
 ### How much space does OPT 1.3 save?
@@ -75,7 +85,7 @@ Matched device trials used 104,122,964 rows. See [method and runs](benchmarks/RE
 
 ### Indexing views with more than 15 billion addresses
 
-The [국립목포해양대 캠퍼스 조형물](samples/README.md) has 104,122,964 points and 3,179 leaves. The [scale experiment](examples/scale.rs) repeats this directory at 150 positions. Over 120 views, selecting candidate blocks for 15,618,444,600 logical addresses took a median of 0.447 ms. Decoding 989,514 actual points in the last view took 80.72 ms. These are CPU measurements using one shared physical archive. See [limitations](benchmarks/README.md) before quoting these results.
+The [국립목포해양대 캠퍼스 조형물](samples/README.md) has 104,122,964 points and 3,179 leaves. The [scale experiment](examples/scale.rs) repeats this directory at 150 positions. Over 120 views, selecting candidate blocks for 15,618,444,600 logical addresses took a median of 0.447 ms. Decoding 989,514 actual points in the last view took 80.72 ms. These are CPU measurements using one shared physical archive. This is not a single 15.6-billion-point archive or a network/GPU benchmark. The current writer has a 128 MiB index budget and a conservative block-count guard; split oversized surveys into archives. See [limitations](benchmarks/README.md) before quoting these results.
 
 ## Laboratory
 

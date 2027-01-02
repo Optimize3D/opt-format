@@ -1,6 +1,6 @@
 # Versions and compatibility
 
-| Format on disk | Reference reader v1.3.0 | Writer | What to keep |
+| Format on disk | Reference reader v1.3.x | Writer | What to keep |
 |---|---|---|---|
 | 1.0 | Read legacy | Legacy reader profile | Original bytes |
 | 1.1 | Read legacy | Legacy labels and updates | Source plus edits |
@@ -15,6 +15,13 @@ A version tag identifies an immutable **software release**. The five bytes `OPTC
 - A new backwards-readable storage mode receives a new wire minor and vectors. Carry forward archived test inputs and run the reader against past releases. A breaking change in the container needs a new major version.
 - Use immutable tags, matching release notes and versioned samples. Keep the current overview and the tagged documentation. A stable point identity combines a dataset revision, station identity and address.
 - Keep the set of points fixed when testing a new writer. Confirm point counts, full coordinate bits, point fields and measured ranges independently. A different registration or export mask produces a different stream.
+
+### v1.3.1 (source)
+
+- Fix non-monotonic scalar leaf row maps; validate range and uniqueness without changing the stored order or point bits.
+- Expose exact registered leaf observations and station directory; retain the existing XYZ-only API.
+- Add immutable byte-range source and complete logical verification APIs. Network transport and cache/version policy remain application responsibilities.
+- No changes to wire profiles, prior samples or v1.3.0 release artifacts. The binary release must be built and published separately.
 
 ### v1.3.0
 

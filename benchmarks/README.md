@@ -113,7 +113,11 @@ Read the directory of one real 104,122,964-point file. Repeat it across a 15 × 
 
 Directory size 45,777,600 B. Median 0.447 ms, nearest-rank p95 0.549 ms. One final selection read 31 blocks and decoded 989,514 rows in 80.72 ms. Highest logical ID read 15,618,443,186. Selection excludes I/O, network, GPU upload and rendering. A directory timing cannot establish FPS for a full independent survey.
 
-Download the six-station surface asset and run `cargo run --release --locked --example scale -- RTC360-campus-surface.opt`. [Source](../examples/scale.rs) · [Sorted timings](scale.json). One archive has a bounded JSON index. Split very large jobs into files before the 128 MiB limit. A real deployment should measure the full working set on the target storage device.
+Download the six-station surface asset and run `cargo run --release --locked --example scale -- RTC360-campus-surface.opt`. [Source](../examples/scale.rs) · [Sorted timings](scale.json). One archive has a bounded JSON index. The writer also limits blocks using a conservative estimate of 160 + 56 × (property count + 1) bytes per block. For the 11-field registered layout, 32,768-row blocks give an upper estimate of 161,319 blocks or 5.29 billion rows before this guard; partially filled blocks and station/model limits can reduce the usable maximum. This is a calculation, not a measured capacity. Split very large jobs into files before the 128 MiB limit. A real deployment should measure the full working set on the target storage device.
+
+## Interoperability and future evaluation
+
+The published comparison uses a single unstructured Cartesian E57 scan, not a native structured, per-station E57 or independent Cyclone readback. The LAZ device run uses a coordinate grid and a different field set. Neither establishes a matched COPC comparison. Future tests should use identical source population, field semantics, coordinate precision, source order, and independent readers; report storage, index overhead, partial-read bytes, first view, full decode, peak RAM and any coordinate or metadata differences. Report HTTP and GPU results separately. A benchmark of one repeated directory is not evidence of a fully independent billion-point deployment.
 
 ## Comparing versions
 

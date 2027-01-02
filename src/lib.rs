@@ -39,7 +39,7 @@ pub use ray::Station as RayStation;
 type RayFrames = std::sync::mpsc::Receiver<(Vec<u8>, Vec<u64>)>;
 type RayInput = ((Vec<RayStation>, Vec<String>), RayFrames);
 mod spatial;
-pub use spatial::{Leaf, Point, SpatialIndex};
+pub use spatial::{Leaf, Point, RangeSource, RegisteredLeafPoint, SpatialIndex};
 mod redundancy;
 mod shape;
 use column::{Column, word};
@@ -477,7 +477,7 @@ fn group_bounds(blocks: &[Block]) -> Vec<Bounds> {
 struct Reader {
     models: Option<ray::Models>,
     version: u8,
-    file: File,
+    source: Box<dyn RangeSource>,
     index: Index,
     l: Layout,
     bytes: u64,
@@ -485,29 +485,33 @@ struct Reader {
 impl Reader {
     fn open(src: &Path) -> Result<Self> {
         let bytes = regular(src)?.len();
-        Self::open_file(File::open(src).map_err(io)?, bytes)
+        Self::open_source(Box::new(spatial::LocalSource {
+            file: File::open(src).map_err(io)?,
+            bytes,
+        }))
     }
-    fn open_file(mut file: File, bytes: u64) -> Result<Self> {
-        file.seek(SeekFrom::Start(0)).map_err(io)?;
+    fn open_source(source: Box<dyn RangeSource>) -> Result<Self> {
+        let bytes = source.len();
+        if bytes < FOOT + 8 {
+            return Err("unsupported OPT magic or version".into());
+        }
         let mut prefix = [0; 8];
-        file.read_exact(&mut prefix).map_err(io)?;
+        source.read_exact_at(0, &mut prefix)?;
         let compact = &prefix == ray::MAGIC;
         if bytes < FOOT + 8
             || (!compact && &prefix != MAGIC && &prefix != PATCH_MAGIC && &prefix != FAST_MAGIC)
         {
             return Err("unsupported OPT magic or version".into());
         }
-        file.seek(SeekFrom::End(-(FOOT as i64))).map_err(io)?;
         let mut foot = [0; 48];
-        file.read_exact(&mut foot).map_err(io)?;
+        source.read_exact_at(bytes - FOOT, &mut foot)?;
         let len = word(&foot[32..40]);
         if foot[40..] != prefix || len > INDEX_LIMIT as u64 || len > bytes - FOOT - 8 {
             return Err("OPT invalid footer".into());
         }
         let end = bytes - FOOT - len;
-        file.seek(SeekFrom::Start(end)).map_err(io)?;
         let mut data = vec![0; len as usize];
-        file.read_exact(&mut data).map_err(io)?;
+        source.read_exact_at(end, &mut data)?;
         if Sha256::digest(&data)[..] != foot[..32] {
             return Err("OPT index digest mismatch".into());
         }
@@ -697,7 +701,7 @@ impl Reader {
         Ok(Self {
             models,
             version: prefix[5],
-            file,
+            source,
             index,
             l,
             bytes,
@@ -802,7 +806,7 @@ impl Reader {
                     // Sparse views use the verified active column only.
                     if fields.is_none() {
                         bytes.resize(base.bytes as usize, 0);
-                        read_at(&self.file, at, &mut bytes)?;
+                        self.source.read_exact_at(at, &mut bytes)?;
                         if crc32c::crc32c(&bytes) != base.crc {
                             return Err("OPT damaged base label".into());
                         }
@@ -815,7 +819,7 @@ impl Reader {
             let n = c.bytes as usize;
             if c.mode == 6 && needed[i..i + 3].iter().any(|&x| x) {
                 bytes.resize(n, 0);
-                read_at(&self.file, start, &mut bytes)?;
+                self.source.read_exact_at(start, &mut bytes)?;
                 read += n as u64;
                 if crc32c::crc32c(&bytes) != c.crc {
                     return Err("OPT damaged vector block".into());
@@ -827,7 +831,7 @@ impl Reader {
                 }
             } else if needed[i] && c.mode < 5 {
                 bytes.resize(n, 0);
-                read_at(&self.file, start, &mut bytes)?;
+                self.source.read_exact_at(start, &mut bytes)?;
                 read += n as u64;
                 let w = self.l.width(i);
                 // A constant attribute needs only its literal. Still verify

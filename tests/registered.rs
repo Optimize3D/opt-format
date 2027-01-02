@@ -183,6 +183,18 @@ fn scv10_ticks_corrections_and_sparse_source_addresses_are_exact() {
             .map(|p| p.xyz[2])
             .collect();
         assert_eq!(heights, [-8., -7., 1.]);
+        let exact = index.registered_points(0, 0).unwrap();
+        for (n, entry) in exact.iter().enumerate() {
+            let (row, ticks, local, ordinal) = indoor_sample(cols, n as u32);
+            assert_eq!(entry.station_id, 6);
+            let p = entry.measurement;
+            assert_eq!(p.output_row, n as u64);
+            assert_eq!(p.range_ticks, Some(ticks));
+            assert_eq!(p.valid_ordinal as u64, ordinal);
+            assert_eq!(p.scanner_xyz.map(f64::to_bits), local.map(f64::to_bits));
+            assert_eq!(&p.rgb_intensity, &row[24..28]);
+            assert_eq!(p.flags, row[38]);
+        }
         let verified = verify(t.archive()).unwrap();
         let mut n = 0;
         let proof = visit_registered(t.archive(), |s, p| {

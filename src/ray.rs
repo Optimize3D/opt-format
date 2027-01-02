@@ -600,7 +600,7 @@ impl Reader {
         let models = self.models.as_ref().ok_or("OPT ray models missing")?;
         let c = &b.columns[0];
         let mut data = vec![0; c.bytes as usize];
-        read_at(&self.file, b.offset, &mut data)?;
+        self.source.read_exact_at(b.offset, &mut data)?;
         if crc32c::crc32c(&data) != c.crc {
             return Err("OPT ray CRC mismatch".into());
         }
